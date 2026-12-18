@@ -1,4 +1,5 @@
 # QueryNest – Doubt Solving Space
+Deployed Link- https://querynest-2.onrender.com/
 
 **QueryNest** is a web-based doubt-solving platform designed to help students ask questions, explore solutions, and learn collaboratively. It aims to provide a simple and accessible space where students can resolve academic doubts and improve their understanding.
 
