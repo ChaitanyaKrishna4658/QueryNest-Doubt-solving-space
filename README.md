@@ -1,176 +1,236 @@
-﻿# QueryNest
+# QueryNest – Doubt Solving Space
 
-QueryNest is a full-stack web platform that connects college students with faculty for academic doubt resolution. Students can post subject-specific questions, receive an AI-generated explanation instantly, and get additional answers from faculty in one organized place.
+**QueryNest** is a web-based doubt-solving platform designed to help students ask questions, explore solutions, and learn collaboratively. It aims to provide a simple and accessible space where students can resolve academic doubts and improve their understanding.
 
-## Features
+## 1. Features and Functionality
 
-- **Student & faculty authentication**: Register/login with JWT-based auth and role-based access (`student`, `faculty`).
-- **Post academic questions**: Create questions with subject, title, and detailed description.
-- **AI tutor answers**: Automatically generates a structured AI explanation when a question is posted; owners can regenerate or ask follow-up questions with conversation context.
-- **Faculty answers**: Faculty can post and manage their own answers on open questions.
-- **Question management**: Question owners can edit/delete their questions; owners or faculty can mark questions as resolved.
-- **Browse & discover**: View recent questions, filter by status (open/resolved), search by keyword/subject, and view “My questions”.
-- **Question detail view**: See question metadata, AI answer, follow-ups, and faculty responses in a single detail panel.
+- **User Authentication:** Login and registration interface for users.
+- **Question Management:** A dedicated space to explore and manage questions.
+- **Doubt Solving:** Helps students find answers and understand concepts.
+- **AI-Powered Assistance:** AI-based support for answering and explaining doubts.
+- **User-Friendly Interface:** Simple navigation and responsive frontend design.
+- **Full-Stack Architecture:** Separate frontend and backend for better organization and scalability.
 
-## Tech Stack
+*Note: Features should be listed as completed only when they are implemented and working in the current version.*
 
-- **Frontend**: React 19, Vite, JavaScript, CSS
-- **Backend**: Node.js, Express 5
-- **Database**: MongoDB with Mongoose
-- **Auth & Security**: JSON Web Tokens (`jsonwebtoken`), password hashing (`bcryptjs`), CORS
-- **AI Integration**: Configurable LLM chat-completions API (OpenAI/Groq-compatible) via server-side `answerGenerator` service
-- **Tooling**: Nodemon (dev server), oxlint (frontend lint), Vercel config for frontend build
+## 2. Technologies Used
 
-## Application Architecture
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend build tool and development server |
+| Node.js | Backend runtime |
+| Express.js | Backend API development |
+| MongoDB | Database |
+| Mongoose | MongoDB object modeling |
+| JavaScript | Application programming |
+| CSS | Styling and layout |
+| Git & GitHub | Version control and source code management |
 
-QueryNest uses a client-server architecture:
+## 3. Application Architecture
+
+QueryNest follows a full-stack architecture with separate frontend and backend applications.
 
 ```text
-React (Vite) frontend  --->  Express REST API  --->  MongoDB
-        |                           |
-        |                           +--> AI Provider (chat completions API)
-        |
-        +--> JWT stored in browser (localStorage) for authenticated requests
+             QueryNest
+                 |
+       +---------+---------+
+       |                   |
+    Frontend             Backend
+       |                   |
+   React.js             Node.js
+       |                   |
+      Vite              Express.js
+                           |
+                       Mongoose
+                           |
+                       MongoDB
 ```
 
-- **Frontend (`frontend/`)**
-  - `src/App.jsx`: app state, hash-based navigation, auth session bootstrap.
-  - `src/api/client.js`: API wrapper (`/api/auth`, `/api/questions`) with JWT bearer token handling.
-  - `src/pages/`: `Home`, `AuthPage`, `QuestionsPage` (listing, posting, detail, AI/faculty answers).
-  - `src/components/`: shared `Navbar` and `Footer`.
-- **Backend (`backend/`)**
-  - `server.js`: Express app, middleware, route mounting, DB startup.
-  - `routes/`: auth and question/answer route definitions.
-  - `controllers/`: business logic for auth, questions, answers.
-  - `middleware/auth.js`: JWT protection and role authorization.
-  - `models/`: `User`, `Question` (with conversation history), `Answer` (faculty/auto).
-  - `services/answerGenerator.js`: builds prompts, calls configured AI model, parses structured response.
-- **Data flow (question + AI answer)**
-  1. Student posts a question (`POST /api/questions`).
-  2. Backend saves question, calls AI service to generate an answer.
-  3. AI answer is stored as an `auto` answer and conversation history is updated.
-  4. Frontend displays the question, AI explanation, and any faculty follow-up answers.
+**Frontend:** Handles the user interface and user interactions.
 
-## Setup and Installation
+**Backend:** Handles application logic and API requests.
+
+**Database:** MongoDB stores application data.
+
+**AI Integration:** Provides AI-assisted doubt-solving functionality through the configured AI service.
+
+### Project Structure
+
+```text
+QueryNest/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── ...
+│   ├── package.json
+│   └── index.html
+│
+├── backend/
+│   ├── package.json
+│   └── ...
+│
+└── README.md
+```
+
+## 4. Setup and Installation Instructions
 
 ### Prerequisites
-- Node.js (v18+ recommended)
+
+Install the following before running the application:
+
+- Node.js
 - npm
-- MongoDB connection string (local or Atlas)
-- An AI API key (OpenAI or Groq-compatible) for AI answers
+- MongoDB (local installation or MongoDB Atlas)
+- Git
 
-### 1. Clone the repository
+### Step 1: Clone the Repository
+
 ```bash
-git clone <your-repo-url>
-cd QueryNest
+git clone https://github.com/ChaitanyaKrishna4658/QueryNest-Doubt-solving-space.git
 ```
 
-### 2. Backend setup
+### Step 2: Navigate to the Project
+
 ```bash
-cd backend
+cd QueryNest-Doubt-solving-space
+```
+
+### Step 3: Install Frontend Dependencies
+
+```bash
+cd frontend
 npm install
 ```
 
-Create a `backend/.env` file (you can start from `.env.example`):
+### Step 4: Install Backend Dependencies
+
+Open another terminal:
+
+```bash
+cd QueryNest-Doubt-solving-space/backend
+npm install
+```
+
+### Step 5: Configure Environment Variables
+
+Create a `.env` file inside the backend directory.
 
 ```env
-PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+JWT_SECRET=your_secret_key
 CLIENT_ORIGIN=http://localhost:5173
-
-# AI (OpenAI or Groq-compatible)
-AI_API_KEY=your_api_key
-AI_MODEL=gpt-4o-mini
-AI_API_URL=https://api.openai.com/v1/chat/completions
+AI_API_KEY=your_ai_api_key
 ```
 
-> Notes:
-> - For Groq, use a Groq API key and Groq model/URL (the service auto-detects Groq keys/URLs).
-> - If `AI_API_KEY` is missing, the app still runs but AI generation will return a configuration message/failure.
+Create a `.env` file inside the frontend directory:
 
-### 3. Frontend setup
-```bash
-cd ../frontend
-npm install
-```
-
-(Optional) create `frontend/.env` if your backend is not on the default URL:
 ```env
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=http://localhost:5000
 ```
 
-## Run the Application
+Replace the example values with your actual configuration. Never upload API keys or secrets to GitHub.
 
-### Start the backend
+## 5. Instructions to Run the Application
+
+### Start the Backend
+
+Navigate to the backend directory and run the development command defined in its `package.json`.
+
+For example:
+
 ```bash
-cd backend
 npm run dev
 ```
-Backend runs on `http://localhost:5000` (default).
 
-### Start the frontend
-Open a new terminal:
+### Start the Frontend
+
+Navigate to the frontend directory and execute:
+
 ```bash
-cd frontend
 npm run dev
 ```
-Frontend runs on `http://localhost:5173` (Vite default).
 
-### Production build (frontend)
-```bash
-cd frontend
-npm run build
-npm run preview
+Open the local URL displayed by Vite, usually:
+
+```text
+http://localhost:5173
 ```
 
-## Screenshots / Demo
+The frontend communicates with the backend through API requests.
 
-### Short demo walkthrough
-1. Open the app and create a **student** account from the Login page.
-2. Click **Ask a question**, enter a subject/title/description, and submit.
-3. View the generated **AI Tutor** explanation in the question detail panel.
-4. Ask a follow-up to refine the AI answer (conversation context is preserved).
-5. Log in as a **faculty** user to post a faculty answer and mark the question as resolved.
+*Note: Ensure the commands match the scripts defined in the project's package.json files.*
 
-### Screenshots
-Add screenshots to a `docs/screenshots/` folder and reference them here, for example:
+## 6. Screenshots and Demonstration
 
-```md
-![Home Page](docs/screenshots/home.png)
-![Questions Board](docs/screenshots/questions.png)
-![AI Answer & Follow-up](docs/screenshots/ai-answer.png)
-```
+Screenshots of the application can be added here to demonstrate the user interface and functionality.
 
-## AI Development Experience (Code0)
+### Home Page
+_Add a screenshot of the QueryNest home page._
 
-I used **Code0** as an AI coding assistant during development to speed up implementation, debugging, and documentation while keeping control over the final code.
+### Questions Page
+_Add a screenshot of the questions section._
 
-### How I used Code0
-- Explored the codebase and understood the frontend/backend flow before making changes.
-- Generated and refined feature logic, then manually reviewed and tested behavior.
-- Used it to debug API/UI issues and improve code structure and readability.
-- Used it to draft and update project documentation (including this README).
+### Login Page
+_Add a screenshot of the login interface._
 
-### Specific tasks where I used Code0 (examples)
-1. **Built the question posting + detail flow**: Used Code0 to help design the React `QuestionsPage` state/handlers for listing questions, selecting a question, and loading question details from the Express API.
-2. **Implemented AI answer generation on the backend**: Used Code0 to draft the `answerGenerator` service (prompt construction, provider config for OpenAI/Groq, response parsing, and fallback model handling) and connect it to the question controller.
-3. **Added follow-up AI conversation support**: Used Code0 to implement conversation history storage in the `Question` model and wire follow-up requests so regenerated AI answers consider prior context.
-4. **Debugged auth and protected API requests**: Used Code0 to trace JWT bearer-token handling in the frontend API client and verify backend `protect/authorize` middleware behavior for role-based actions (student vs faculty).
-5. **Updated project documentation**: Used Code0 to analyze the repository structure and generate a clear README with setup steps, architecture, and run instructions.
+### Project Demonstration
 
-## API Overview (Main Endpoints)
+Live Project: Add your deployed application URL here.
 
-- `POST /api/auth/register` - Register user
-- `POST /api/auth/login` - Login user
-- `GET /api/auth/me` - Current user (protected)
-- `GET /api/questions` - List/search/filter questions
-- `POST /api/questions` - Create question (protected)
-- `GET /api/questions/:id` - Question details + answers
-- `POST /api/questions/:id/auto-answer` - Generate/regenerate AI answer (protected)
-- `POST /api/questions/:id/answers` - Add faculty answer (faculty only)
-- `PATCH /api/questions/:id/resolve` - Mark resolved (owner/faculty)
+GitHub Repository: https://github.com/ChaitanyaKrishna4658/QueryNest-Doubt-solving-space
 
-## License
+## 7. AI Development Experience – Code0
 
-This project is for academic/learning purposes. Add a license file if you plan to distribute it.
+During the development of QueryNest, Code0 was used as an AI development assistant to support the development process, improve productivity, and help solve technical challenges.
+
+Instead of depending entirely on AI-generated code, the development process involved understanding the generated suggestions, reviewing the code, making changes, and testing the application.
+
+### Specific Tasks Where Code0 Was Used
+
+1. **Project Structure and Planning:** Used AI assistance to understand and organize the frontend and backend folder structure for the MERN stack application.
+
+2. **Frontend Development:** Used Code0 to assist with developing React components, page layouts, navigation, and styling.
+
+3. **Backend Development:** Used AI assistance to understand and implement the Node.js and Express.js backend structure and API functionality.
+
+4. **Debugging and Error Resolution:** Used Code0 to identify coding errors, understand their causes, and explore possible solutions during development.
+
+5. **Documentation and Deployment Support:** Used AI assistance to prepare project documentation, understand GitHub integration, and troubleshoot deployment-related issues.
+
+### My Learning Experience
+
+Working with Code0 helped me understand how AI development tools can support real-world software development.
+
+It improved my understanding of:
+
+- Full-stack application development.
+- React component structure.
+- Backend and frontend communication.
+- Debugging and problem-solving.
+- Project documentation and deployment.
+
+**My key takeaway:** AI tools can accelerate software development, but understanding the code, validating suggestions, and testing the application are still essential.
+
+## 8. Future Enhancements
+
+- Improved AI-powered doubt-solving capabilities.
+- Student discussion and collaboration features.
+- Question categorization and search.
+- User profiles and personalized learning.
+- Upvoting and bookmarking useful answers.
+- Improved authentication and security.
+
+## 9. Conclusion
+
+QueryNest aims to make learning easier by providing students with a centralized platform to ask questions and find solutions.
+
+The project demonstrates the practical application of full-stack web development technologies and AI-assisted software development.
+
+---
+
+**Project:** QueryNest – Doubt Solving Space  
+**Category:** Full-Stack Web Development  
+**Repository:** QueryNest-Doubt-solving-space
