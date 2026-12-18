@@ -1,0 +1,56 @@
+﻿:root {
+  --ink: #1f2d26;
+  --ink-muted: #5f6f67;
+  --paper: #faf7f2;
+  --paper-warm: #f3ede3;
+  --surface: #fffdf9;
+  --line: #e6ddd0;
+  --brand: #2f6b4f;
+  --brand-dark: #24543e;
+  --brand-soft: #e8f1ec;
+  --accent: #d97745;
+  --accent-soft: #fbefe8;
+  --danger: #c44b3f;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(31, 45, 38, 0.06);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse 900px 500px at 10% -10%, #e8efe8 0%, transparent 70%),
+    radial-gradient(ellipse 700px 400px at 90% 0%, #f6eadf 0%, transparent 70%),
+    var(--paper);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+#root {
+  min-height: 100vh;
+}
